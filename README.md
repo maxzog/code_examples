@@ -1,4 +1,4 @@
-# NGA2_Examples
+# NGA2 Examples
 
 NGA2 is structured to be based on example cases. The source code is rarely modified. New features are often implemented on a case-by-case basis. This repository containts three example cases that I've been working with recently. 
 
