@@ -1,0 +1,93 @@
+# Select which test to run
+Test: amrincomp
+
+# Mesh parameters
+Base nx:  64
+Base ny:  16
+Base nz:  32 
+Max level: 3
+Max grid size : 32
+
+# Geometry
+Min x :  0.0
+Max x :  0.107
+Min y : -0.0107
+Max y :  0.0107
+Min z : -0.0214
+Max z :  0.0214
+
+# Channel/duct walls (y lateral sides, z top/bottom), represented via the
+# level-set; Min/Max y and Min/Max z above are the fluid duct bounds and are
+# unaffected by this thickness (the AMR domain grows outward instead).
+Wall thickness : 0.8e-3
+
+Number of blades : 8
+Blade leg length : 8.1e-3
+Blade foot length : 1.5e-3
+Blade thickness : 1e-3
+Blade pitch : 10e-3
+Blade foot angle : 11.3
+Blade bend angle : 30.0
+Blade origin x : 0.005
+Blade origin y : -1.072e-2
+
+Lip enabled   : .true.
+Lip length    : 7.0e-3
+Lip angle     : -30.0
+Lip thickness : 1.0e-3
+
+# Drain: a circular hole through the z-lo wall only (duct interior, z-hi
+# wall, and y walls are unaffected), letting flow/particles actually leave
+# the domain there (z is non-periodic for this reason; see create_amrgrid).
+# Center coordinates are optional - if omitted (or left huge), they default
+# to the collector footprint's centroid-of-extent ("middle of the collector").
+Drain diameter : 6.4e-3
+#Drain center x : 0.02
+#Drain center y : 0.0
+
+# Regridding parameters
+# - Levelset tagging < 0 --> no levelset tagging
+Levelset tagging tol : 1.0
+Re tag threshold : 10000.0
+
+# Flow parameters
+Density: 1000
+Viscosity: 1.5673e-3
+Bulk velocity : 0.4
+
+# Particle parameters
+Gravity :                       0 0 -9.81
+Particle timestep size :        1e-6
+Collision timescale :           1e-5
+Particle mean diameter :        33e-6
+Particle standard deviation :   0
+Particle min diameter :         33e-6
+Particle max diameter :         33e-6
+Particle diameter shift :       0
+Particle density :              4430 
+
+# Particle collisions
+Coefficient of restitution :    0.85
+Wall restitution :              0.85
+Friction coefficient :          0.2
+
+# Particle injection
+Particle mass flow rate :       6.6e-4
+Particle velocity :             0.4 0 0 
+
+# Time integration
+Max time: 1.0
+Max dt: 1e-4
+Max CFL: 0.7
+
+# Output
+Output period: 0.005
+Slice period: 0.005
+Regrid period: 0.001
+
+# Checkpoint/restart (flow fields U/V/W/P only; LPT particles are NOT
+# saved/restored). Period in simulation-time units (as "Max time"); <=0
+# disables saving. Uncomment and set "Restart from" to resume from a saved
+# checkpoint directory (e.g. restart/louver_1.00000E+00).
+Checkpoint period: 0.1
+Restart from:   restart/louver_0.4_rs

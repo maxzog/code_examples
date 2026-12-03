@@ -1,0 +1,55 @@
+# Parallelization
+Partition : 4 1 4
+
+# Mesh definition
+Lx :  12.5664 
+Ly :  2.0
+Lz :  6.2832 
+nx :  32 
+ny :	33
+nz :  64
+Stretching : 2.4 
+Mesh type : chebyshev       # chebyshev | tanh | uniform
+
+# Fluid properties and velocity
+Dynamic viscosity : 5e-5
+Density :           1.0
+Ubulk : 0.1145860555079488
+Wbulk : 0
+Perturbation : 0.4 
+
+### PARTICLES ###
+Number of particles  : 0 #500000
+Use tracers          : .true.
+Use isotropic        : .false.
+Particle diameter    : 0.000894427190
+Collision model      : reflect 
+Particle density     : 1000
+
+### RANDOM WALK MODEL ###
+Integrator           : exact-ou   # euler-maruyama | strang | exact-ou
+Wall geometry        : channel    # none | channel | pipe
+Use wall damping     : .true.     # Knorps-Pozorski near-wall damping (needs RW utau)
+Use inertia          : .false.     # Stokes correction of a + 1/(1+St) drift damping
+Use well-mixed       : .true.     # d<UsUs>/dx drift term
+RW utau              : 0.0075     # friction velocity for y+ (Re_tau ~ 150)
+RW nu_ref            : 5e-5       # kinematic viscosity for y+ (<=0: local visc/rho)
+# Optional model constants (defaults shown)
+# RW C_poz           : 0.5
+# RW C_k             : 0.067
+# RW beta            : 0.664
+# RW CtauInv         : 1.0
+# RW Avd             : 25.0
+
+# Time integration
+Max timestep size : 5e-2 #0.001658 # dt = 0.06 * \frac{\nu}{u_{\tau}^2} 
+Max cfl number :    0.9
+Max time : 2500.0
+
+# Ensight output
+Ensight output period  : 15e0
+Postproc output period : 15e0
+
+# Restart output
+Restart output period : 50.0
+Restart from : dsm 

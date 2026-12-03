@@ -1,0 +1,6 @@
+f90EXE_sources += simulation.f90
+f90EXE_sources += amrib_class.f90 
+f90EXE_sources += amr_louver.f90 
+
+INCLUDE_LOCATIONS += $(NGA_HOME)/src/constant_density
+VPATH_LOCATIONS   += $(NGA_HOME)/src/constant_density
